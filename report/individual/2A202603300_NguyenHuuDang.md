@@ -48,3 +48,18 @@ Số đo từ `scripts/pp_prelabel.py --frames d14_2A202603300/frames_B.txt --co
 - Chỉ tune trên 3 frame tập A nên cấu hình dễ bị overfit (thể hiện qua kết quả leave-one-out không đồng đều giữa các frame và sang tập B phải thêm tới `32` box).
 - Model PointPillars huấn luyện trên KITTI (3 lớp `Car`, `Cyclist`, `Pedestrian`, LiDAR 64 tia phía trước) nên không nhận diện trực tiếp `Truck`/`Bus` (phải suy luận theo kích thước) và hay sót người đi bộ/xe đạp trên dữ liệu VF.
 - Công thức `0.3·xóa + 1.0·thêm + 0.5·sửa` chỉ là trọng số quy ước, chưa phản ánh trực tiếp thời gian hoặc số thao tác thực tế khi sửa trên CVAT.
+
+## Bonus (Hướng 2 — PointPillars trong CVAT qua Nuclio)
+
+- **Thư mục function:** `bonus/pp-nuclio/` (`main.py`, `function.yaml`, tên function: `pp-2a202603300`, chạy trên CVAT Docker kèm Nuclio `1.16.3`).
+- **Task kiểm tra:** `D14-2A202603300-Bonus-Nuclio` (`task_id=72`, gọi qua `POST /api/lambda/requests` với `threshold=0.1`).
+- **Đối chiếu với `d14_2A202603300/pred_A.json` (offline):**
+
+| Frame | Box CVAT | Box offline (`pred_A`) | Trùng tâm ≤ 0,5 m | Ghi chú |
+|---|---:|---:|---:|---|
+| `s03f01` | 21 | 20 | 20 | Khớp 20/20 box offline, lệch 1 box ngưỡng thấp |
+| `s04f49` | 19 | 20 | 18 | Lệch nhẹ do intensity khôi phục từ `rgb` PCD là xấp xỉ |
+| `s05f20` | 35 | 34 | 32 | Lệch nhẹ do intensity khôi phục từ `rgb` PCD là xấp xỉ |
+| **Tổng** | **75** | **74** | **70** | |
+
+- *(Lưu ý: Mở `http://localhost:8080/tasks/72` quay video ngắn màn hình 3D cuboid do Nuclio sinh ra để nộp kèm theo yêu cầu của `bonus/huong-dan-model-3d.html`.)*
