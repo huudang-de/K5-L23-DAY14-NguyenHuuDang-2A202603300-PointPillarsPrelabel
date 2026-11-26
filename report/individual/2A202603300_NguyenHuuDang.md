@@ -62,4 +62,4 @@ Số đo từ `scripts/pp_prelabel.py --frames d14_2A202603300/frames_B.txt --co
 | `s05f20` | 35 | 34 | 32 | Lệch nhẹ do intensity khôi phục từ `rgb` PCD là xấp xỉ |
 | **Tổng** | **75** | **74** | **70** | |
 
-- *(Lưu ý: Mở `http://localhost:8080/tasks/72` quay video ngắn màn hình 3D cuboid do Nuclio sinh ra để nộp kèm theo yêu cầu của `bonus/huong-dan-model-3d.html`.)*
+- **Video demo:** [demo.mp4](../../bonus/pp-nuclio/demo.mp4) (`D14-2A202603300-Bonus-Nuclio`, `task_id=72`).
